@@ -1,23 +1,13 @@
-package task
+package worker
 
 import (
-	"errors"
 	"time"
-)
-
-var ErrNotFound = errors.New("run not found")
-
-type Type string
-
-const (
-	TypeCoordinator Type = "coordinator"
-	TypeWorker      Type = "worker"
 )
 
 type Worker struct {
 	ID        string
 	RunID     string
-	Type      Type
+	MissionID string
 	Active    bool
 	Completed bool
 	Error     string
@@ -28,7 +18,7 @@ type Worker struct {
 type workerRaw struct {
 	ID        string    `db:"id"`
 	RunID     string    `db:"run_id"`
-	Type      Type      `db:"type"`
+	MissionID string    `db:"mission_id"`
 	Active    bool      `db:"active"`
 	Completed bool      `db:"completed"`
 	Error     string    `db:"error"`
@@ -40,7 +30,7 @@ func (w workerRaw) toSDK() Worker {
 	return Worker{
 		ID:        w.ID,
 		RunID:     w.RunID,
-		Type:      w.Type,
+		MissionID: w.MissionID,
 		Active:    w.Active,
 		Completed: w.Completed,
 		Error:     w.Error,
